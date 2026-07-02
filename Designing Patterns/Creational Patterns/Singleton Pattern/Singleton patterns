@@ -1,0 +1,94 @@
+//Sinleton Pattern means--> when there is a class which can have only one instance and provides a global point of access to it.
+//suppose we want to create a class with its instance where there is methods of updating the count and get the count so we need a one global instance for tht object 
+//if you are saying that you can have a static object for that then it is accessible everywhere then no we should not allow another to change this bcz it will may override the logic  so there we use singleton patterns
+
+//types->  eager loading ,lazy loading
+
+//eager loading means we are eagerly (already) loaded the instance or object of the class when the class is loaded in memory so it is thread safe but it may create a problem if we are not using that instance then it will be a waste of memory
+//why this is thread safe is because when the class is loaded in memory then only the instance is created so no other thread can access it before the instance is created
+
+//code of eager loading
+
+class JudgeAnalytics{
+    private static final JudgeAnalytics judgeAnalytics = new JudgeAnalytics();  //eager loading
+    private JudgeAnalytics(){
+    }
+    public static JudgeAnalytics getInstance(){  //getting that static instance which helps in accessing the instance of the class 
+        return judgeAnalytics;
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+        JudgeAnalytics judgeAnalytics = JudgeAnalytics.getInstance();
+        JudgeAnalytics judgeAnalytics1 = JudgeAnalytics.getInstance();
+        System.out.println(judgeAnalytics.hashCode());
+        System.out.println(judgeAnalytics1.hashCode());
+    }
+}
+//mtlb jb class bani hai humne tbhi vo instance bana diya to dobara kbhi banega hi nhi fir or ye thread safe islea hai kyuki ye class loading ke time ban rha or even if multiple thread are created to bhi ye instance ek hi hoga or dono thread ke liye same instance hoga kyuki ye to pehle hi ban gya tha
+
+//Lazy loading 
+//lazy loading means it will create when we require it so it is good for memory saving bcz  if some methods are not useful so memory is safe 
+//but it is not thread safe bcz if multiple threads are created then multiple instances can be created so we need to make it thread safe by using synchronized keyword
+//so synchronized keyword is used to make the method thread safe so that only one thread can access the method at a time so that only one instance is created and other threads will wait for the first thread to complete its execution and then they will access the method
+
+//there are three methods to make the lazy loading thread safe 
+// 1.synchronized keyword   (but this is not efficient way bcz everytime when we call an instance it it taking something out of your system as disabling multithreading )
+// 2.Double-checked loading  
+// 3. Bill Pugh Singleton Design Pattern
+
+
+
+
+
+
+
+//code lazy loading
+
+class JudgesAnalytics{
+    
+    private static JudgesAnalytics judgeAnalytics;  //lazy loading
+    private JudgesAnalytics(){
+    }
+    public static synchronized JudgesAnalytics getInstance(){  //getting that static instance which helps in accessing the instance of the class 
+        if(judgeAnalytics==null){
+            judgeAnalytics = new JudgesAnalytics();
+        }
+        return judgeAnalytics;
+    }
+}
+
+//double check
+class JudgesAnalytics2{
+    
+    private static volatile JudgesAnalytics2 judgeAnalytics;  //lazy loading here we are using volatile keyword to avoid re ordering of 
+    private JudgesAnalytics2(){  //volatile keyword is used to make sure that the instance is created before any thread can access it so that no thread can access the instance before it is created
+    }
+    public static synchronized JudgesAnalytics2 getInstance(){  //getting that static instance which helps in accessing the instance of the class 
+        if(judgeAnalytics==null){  //first checking 
+            synchronized (JudgesAnalytics2.class){
+                if(judgeAnalytics==null){ //double checking
+                    judgeAnalytics = new JudgesAnalytics2();
+                }
+            }
+        }
+        return judgeAnalytics;
+    }//means here first we check if any instance is created if not then we synchronize the class and then check again if any instance is created or not if not then we create the instance so that only one instance is created and other threads will wait for the first thread to complete its execution and then they will access the method so second thime it is checking if another thread is maked that instance or not
+
+}
+
+//Bill Pugh Singleton Design Pattern
+
+class Singleton{
+    private Singleton(){
+
+    }
+    private static class Holder{
+        private static final Singleton INSTANCE = new Singleton();  //so it is created only when we needed and also it only create one instance so it is thread safe and also it is efficient bcz it is not synchronized so it is not taking anything out of your system as disabling multithreading
+    }
+    public static Singleton getInstance(){
+        return Holder.INSTANCE;
+    }
+}
+
+
