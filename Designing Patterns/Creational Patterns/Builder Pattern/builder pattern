@@ -1,0 +1,85 @@
+// 
+
+//builder pattern is used to construct a complex object step by step and the final step will return the object. it is used when we have a complex object with many attributes and we want to create an object of that class with different combinations of attributes. it is also used when we want to create an object of a class with many optional attributes. it is also used when we want to create an object of a class with many mandatory attributes. it is also used when we want to create an object of a class with many attributes and we want to create an object of that class with different combinations of attributes.
+//it seperates the construction of a complex object from its representation so that the same construction process can create different representations. it is also used when we want to create an object of a class with many attributes and we want to create an object of that class with different combinations of attributes. it is also used when we want to create an object of a class with many optional attributes. it is also used when we want to create an object of a class with many mandatory attributes. it is also used when we want to create an object of a class with many attributes and we want to create an object of that class with different combinations of attributes.
+
+
+class BurgerMeal{
+    //required attributes
+    private final String bunType;
+    private final String pattyType;
+    //optional attributes  (so instead of writing null null everytime we can use builder pattern to create an object of this class with different combinations of attributes)
+    private final boolean hasCheese;
+    private final List<String> toppings;
+    private final boolean hasFries;
+    private final boolean hasDrink;
+
+    private BurgerMeal(Builder builder) {
+        this.bunType = builder.bunType;
+        this.pattyType = builder.pattyType;
+        this.hasCheese = builder.hasCheese;
+        this.toppings = builder.toppings;
+        this.hasFries = builder.hasFries;
+        this.hasDrink = builder.hasDrink;
+    }
+
+    public static class Builder {
+        private String bunType;
+        private String pattyType;
+        private boolean hasCheese;
+        private List<String> toppings = new ArrayList<>();
+        private boolean hasFries;
+        private boolean hasDrink;
+
+       public Builder (String bunType, String pattyType) {
+            this.bunType = bunType;
+            this.pattyType = pattyType;
+        }
+
+        public Builder setHasCheese(boolean hasCheese) {
+            this.hasCheese = hasCheese;
+            return this;
+        }
+
+        public Builder addTopping(String topping) {
+            this.toppings.add(topping);
+            return this;
+        }
+
+        public Builder setHasFries(boolean hasFries) {
+            this.hasFries = hasFries;
+            return this;
+        }
+
+        public Builder setHasDrink(boolean hasDrink) {
+            this.hasDrink = hasDrink;
+            return this;
+        }
+
+        public BurgerMeal build() {
+            return new BurgerMeal(this);   //build method will return the object of the class with the attributes set in the builder class
+        }
+    }
+
+}
+class Main {
+    public static void main(String[] args) {
+        BurgerMeal meal1 = new BurgerMeal.Builder("Sesame", "Beef") //so these 2 are the required attributes and the rest are optional attributes so we can set them using the builder pattern
+                .setHasCheese(true)
+                .addTopping("Lettuce")
+                .addTopping("Tomato")
+                .setHasFries(true)
+                .setHasDrink(true)
+                .build();
+
+        BurgerMeal meal2 = new BurgerMeal.Builder("Whole Wheat", "Veggie")
+                .setHasCheese(false)
+                .addTopping("Onion")
+                .addTopping("Pickles")
+                .setHasFries(false)
+                .setHasDrink(true)
+                .build();
+    }
+}
+
+

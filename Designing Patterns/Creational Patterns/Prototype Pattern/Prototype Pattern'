@@ -1,0 +1,62 @@
+//it is used suppose we want to send an email to user for signing in and to those premium user also but the template is almost same but the only difference is that for premium user we want to add some extra information in the email so we can use prototype pattern to create a copy of the email template and then we can add the extra information in the copy of the email template and then we can send the email to the premium user. 
+//if you are thinking you can use singleton pattern to create a single instance of the email template and then you can use that instance to send the email to the user and to the premium user but the problem with that approach is that if you want to change the email template then you have to change the singleton class and then you have to recompile the code and then you have to redeploy the code so it is not a good approach. so we can use prototype pattern to create a copy of the email template and then we can add the extra information in the copy of the email template and then we can send the email to the premium user. 
+//also by singleton class only one instance of the class is created and that instance is shared among all the classes but the next email will override the previous email template and then we will not be able to send the email to the user and to the premium user. so it is not a good approach. so we can use prototype pattern to create a copy of the email template and then we can add the extra information in the copy of the email template and then we can send the email to the premium user.
+ 
+//It is an creational design pattern that allows cloning of objects, even complex ones, without coupling to their specific classes. It is used when the cost of creating a new object is expensive or complicated. The prototype pattern is used to create a copy of an existing object and then modify it as per the requirement. 
+//deep cloning is used when the object contains other objects and we want to create a copy of the object along with the objects it contains. shallow cloning is used when the object does not contain any other objects and we want to create a copy of the object only.
+
+//The prototype pattern is used when the cost of creating a new object is expensive or complicated. The prototype pattern is used to create a copy of an existing object and then modify it as per the requirement when there is a slight change in objects
+// 1. Declare clone in the interface
+interface EmailTemplate extends Cloneable {
+    public void setContent(String content);
+    public void send(String to);
+    public EmailTemplate clone(); 
+}
+
+// 2. Implement Cloneable to grant permission for super.clone()
+class WelcomeEmail implements EmailTemplate {
+    private String subject;
+    private String content;
+
+    public WelcomeEmail(String subject, String content) {
+        this.subject = subject;
+        this.content = content;
+    }
+
+    @Override
+    public WelcomeEmail clone() {
+        try {
+            // super.clone() performs a bitwise copy of the object
+            return (WelcomeEmail) super.clone(); 
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(); 
+        }
+    }
+
+    @Override 
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    @Override
+    public void send(String to) {
+        System.out.println("Sending email to: " + to);
+        System.out.println("Subject: " + subject);
+        System.out.println("Content: " + content + "\n");
+    }
+}
+class Main{
+    public static void main(String[] args) {
+        // Create a prototype instance
+        WelcomeEmail prototypeEmail = new WelcomeEmail("Welcome!", "Thank you for signing up!");
+
+        // Clone the prototype and modify it for a premium user
+        WelcomeEmail premiumEmail = prototypeEmail.clone();
+        premiumEmail.setContent("Thank you for signing up! Enjoy your premium benefits!");  //here we are changing the content of the email for premium user and sending it to the premium user and the original email template is not changed so we can use the original email template to send the email to the normal user.
+
+        // Send emails
+        prototypeEmail.send("user1@example.com");
+        premiumEmail.send("user2@example.com");
+    }
+}
+
