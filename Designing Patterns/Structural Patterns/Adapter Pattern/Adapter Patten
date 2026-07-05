@@ -1,0 +1,32 @@
+//In adapter pattern we have a target interface which is used by the client and we have an adaptee class which has some functionality but it is not compatible with the target interface so we create an adapter class which implements the target interface and uses the adaptee class to provide the functionality to the client.
+
+//Suppose there is a adapter charger but some devices are not compatible with the adapter charger so we create an adapter which will convert the output of the adapter charger to the input of the device so that the device can be charged using the adapter charger.
+//Suppose a user target a different class name but our logic is written on a different class name so we create an adapter which will convert the user target class name to the class name which is used in our logic so that the user can use the class name which he wants to use and our logic will work fine.
+
+public class Main{
+interface Dotpay{
+    void paymentProcess();
+}
+public static class Paytm{
+   
+    void PaytmPay(){
+        System.out.println("Payment done using Paytm");
+    }
+}
+
+public static class paytmAdapter implements Dotpay{
+    private Paytm pay=new Paytm();
+    @Override
+    public void paymentProcess(){
+        pay.PaytmPay();
+    }
+
+}
+
+    public static void main(String[] args){
+        Dotpay dotpay=new paytmAdapter();
+        dotpay.paymentProcess();
+    }
+};
+//so by this we can use a third party object 
+

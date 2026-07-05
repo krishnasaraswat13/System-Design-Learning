@@ -1,0 +1,67 @@
+//Ticket Service
+class TicketService {
+    public void bookTicket() {
+        System.out.println("Booking ticket...");
+    }
+}
+class Main{
+    public static void main(String[] args) {  //Here the user have to do everything manually like booking ticket, processing payment, sending notification etc. so we create a facade class which will take care of all the steps and provide a simple interface to the user.
+        PaymentService paymentService = new PaymentService();
+        paymentService.processPayment();
+
+        SeatReservationService seatReservationService = new SeatReservationService();
+        seatReservationService.reserveSeat();
+
+        NotificationService notificationService = new NotificationService();
+        notificationService.sendNotification();
+
+        TicketService ticketService = new TicketService();
+        ticketService.bookTicket();
+        
+    }
+}
+
+//Facade Pattern
+//It provides a simplified interface to a complex subsystem. It is used when we want to provide a unified interface to a set of interfaces in a subsystem. It defines a higher-level interface that makes the subsystem easier to use. The facade pattern is used when we want to hide the complexities of the system and provide an interface to the client from where the client can access the system.
+
+//we dont want the user to take care of every steps so we create a facade class which will take care of all the steps and provide a simple interface to the user.
+
+
+class TicketService {
+    public void bookTicket() {
+        System.out.println("Booking ticket...");
+    }
+}
+class PaymentService {
+    public void processPayment() {
+        System.out.println("Processing payment...");
+    }
+}
+class NotificationService {
+    public void sendNotification() {
+        System.out.println("Sending notification...");
+    }
+}
+class TicketBookingFacade {
+    private TicketService ticketService;
+    private PaymentService paymentService;
+    private NotificationService notificationService;
+
+    public TicketBookingFacade() {
+        this.ticketService = new TicketService();
+        this.paymentService = new PaymentService();
+        this.notificationService = new NotificationService();
+    }
+
+    public void bookTicket() {
+        ticketService.bookTicket();
+        paymentService.processPayment();
+        notificationService.sendNotification();
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        TicketBookingFacade ticketBookingFacade = new TicketBookingFacade();
+        ticketBookingFacade.bookTicket();
+    }
+}

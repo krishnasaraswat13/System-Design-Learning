@@ -1,0 +1,92 @@
+//Problem
+
+//Suppose we have a amazon application ,it has multiple products  some may be single product and some may be combo of products  so for product we add normal class and for bundle we add products in that bundle and for checking price we need to calculate the price of every product in that bundle 
+//But in cart we cannot directly calculage the price because some may be an item and some may be bundle of item 
+
+
+//It is structural pattern that lets you compose objects into tree structure to represent part-whole hirerchies
+//You can treat a group of objects just like you treat a single objects
+
+interface cartItem{
+    double getPrice();
+    void display(String indent);
+
+}
+class Product implements CartItem{
+    private String name;
+    private double price;
+
+    public Product(String name,double price){
+        this.name=name;
+        this.price=price;
+    }
+    @Override
+    public double getPrice(){
+        return price;
+    }
+    @Override
+    public void display(String indent){
+        System.out.prinltn(indent +"Products:" +name+ "-" +price);
+
+    }
+
+}
+class ProductBundle implements CartItem{
+    private String bundleName;
+    private List<CartItem> items=new ArrayList<>();
+    public ProductBundle(String bundleName){
+        this.bundleName=bundleName;
+    }
+    public void addItem(CartItem item){
+        items.add(item);
+    }
+    @Override
+    public double getPrice(){
+        double total=0;
+        for(CartItem item:items){
+            total+=item.getPrice();
+        }
+        return total;
+    }
+    @Override
+    public void display(String indent){
+        System.out.println(indent+"Bundles:"+bundleName);
+        for(CartItem item:items){
+            item.display(indent+" ");
+        }
+    }
+}
+class Main{
+    public static void main(String[] args){
+        //Individual products
+        CartItem book=new Product(name:"Atomic Habits",price:499);
+        CartItem book=new Product(name:"iphones",price:74499);
+        CartItem book=new Product(name:"Airpods",price:11499);
+        CartItem book=new Product(name:"Charger",price:1499);
+
+
+        //Combo packs
+        ProductBundle schoolKit=new ProductBundle(bundleNmae:"Back to school");
+        schoolKit.add(new Product(name:"notebook",price:249));
+        schoolKit.add(new Product(name:"Pen",price:49));
+
+        //Add everything to cart
+        List<CartItem> cart=new ArrayList<>();
+        cart.add(book);
+        cart.add(schoolKit);
+
+        //Display cart
+        System.out.println("Your cart");
+        double total=0;
+        for(cartItem item:cart){  //so here the problem solves as both product bundle and products both are a cartaitem so they are compatable but before that the procduct bundle are the bundle of products but now they are bundle of cartItem
+            
+            item.display(indent);
+            total+=item.getPrice();
+        }
+        System.out.println(total);
+
+
+
+
+    }
+}
