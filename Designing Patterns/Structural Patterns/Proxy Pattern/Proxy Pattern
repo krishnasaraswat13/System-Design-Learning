@@ -1,0 +1,71 @@
+//It is a structural pattern that provide surrogate or placeholder for another object to control access
+//Think of it as a security guard who control acces to the real VIP
+
+//Instead of interacting with real object directly,clients interact with a proxy that acts on behalf of a ral objects
+
+//firewall,filterin,caching,protection,privacy,security
+
+
+interface VideoDownloader{
+    String downloadVideo(String videoUrL);
+}
+
+//Actual downloader
+class RealVideoDownloader implements VideoDownloader{
+    @Override
+    public String downloadVideo(String videoUrl){
+        System.out.println("Downloading");
+        return "video content from "+ videoUrl;
+    }
+}
+//Proxy
+class CachedVideoDownloader(){
+    private RealVideoDownloader realDownloader;
+    private Map<String,String> cache;
+
+    public CachedVideoDownloader(){
+        this.realDownloader=new RealVideoDownloader();
+        this.cache=new HashMap<>();
+    }
+
+    @Override
+    public String downloadVideo(String videoUrl){
+        if(cache.containsKey(videoUrl)){
+            System.out.println("Returning cached video for"+ videoUrl);
+            return cache.get(videoUrl);
+        }
+        System.out.println("Cache mis.. Downloading..");
+        String video=realDownloader.downloadVideo(videoUrl);
+        cache.put(videoUrl,video);
+        return video;
+
+    }
+
+
+}
+public class Mail{
+    public static void main(String[] args){
+        VideoDownloader cacheVideoDownloader=new CachedVideoDownloader();
+        cacheVideoDownloader.downloadVideo("pattern-url");  //that time it will take from the real downloader
+
+        VideoDownloader cacheVideoDownloader2=new CachedVideoDownloader();
+        cacheVideoDownloader2.downloadVideo("pattern-url");  /bcz now it is available in cache so this time it whill take from cache
+
+    }
+}
+
+
+
+
+??It is used when the object creatin is expensive,or you want to delay operation
+//when we want to control acces to sensitive data
+//interacting with remote objects
+//when we need lazy loading
+
+
+
+//Types of proxy
+//Virtual Proxy-control access to a resource that is expensive to create
+//Protection Proxy-Control access based on permission
+//Remote proxy-control access to an object located remotely
+//Smart proxy- adds extra behaviour during access
